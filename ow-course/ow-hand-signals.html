@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>潛水手勢複習</title>
+<style>
+    :root { --ocean:#006CB4; --ocean-dark:#203064; --coral:#28A1F0; --sand:#F4F8FC; --ink:#101420; --bubble:#E6F2FA; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; background:var(--sand); color:var(--ink); line-height:1.7; padding-bottom:60px; }
+  header { background:linear-gradient(135deg,var(--ocean),var(--ocean-dark)); color:white; padding:40px 20px 30px; text-align:center; }
+  header .badge { display:inline-block; background:var(--coral); padding:4px 14px; border-radius:20px; font-size:0.85rem; margin-bottom:12px; }
+  header h1 { font-size:1.8rem; margin-bottom:6px; }
+  header p { opacity:0.9; font-size:1rem; }
+  .container { max-width:640px; margin:0 auto; padding:20px 16px; }
+  .card { background:white; border-radius:16px; padding:24px 20px; margin-bottom:16px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+  .card h2 { color:var(--ocean); font-size:1.3rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .card h2 .icon { font-size:1.5rem; }
+  .tip { background:var(--bubble); border-left:4px solid var(--ocean); padding:14px 16px; border-radius:0 12px 12px 0; margin:14px 0; }
+  .warn { background:#fff3f0; border-left:4px solid var(--coral); padding:14px 16px; border-radius:0 12px 12px 0; margin:14px 0; }
+  .analogy { background:#fff8e8; border-left:4px solid #f5a623; padding:14px 16px; border-radius:0 12px 12px 0; margin:14px 0; }
+  .pro { background:#f0f4ff; border:1px solid #c8d6f5; border-left:4px solid #3b5bdb; padding:14px 16px; border-radius:0 12px 12px 0; margin:14px 0; }
+  .pro .pro-tag { display:inline-block; background:#3b5bdb; color:white; font-size:0.75rem; padding:2px 10px; border-radius:12px; margin-bottom:6px; }
+  .emoji-box { text-align:center; font-size:2rem; padding:12px; background:var(--bubble); border-radius:12px; margin:12px 0; }
+  .quiz { background:#f0f7ff; border:1px solid #cfe3f5; border-radius:12px; padding:16px; margin-top:12px; }
+  .quiz p { font-weight:600; margin-bottom:8px; }
+  .quiz label { display:block; padding:8px 12px; margin:4px 0; border-radius:8px; background:white; border:1px solid #d8e5f0; cursor:pointer; }
+  .quiz input { margin-right:8px; }
+  .answer { display:none; margin-top:10px; padding:10px 14px; background:#e6f7e6; border-radius:8px; color:#1d6b2f; font-weight:600; }
+  .quiz label.correct { background:#e6f7e6; border-color:#4caf50; }
+  .quiz label.wrong { background:#ffecec; border-color:#f44336; }
+  .quiz .fb { margin-top:6px; font-weight:600; font-size:0.9rem; min-height:1.2em; }
+  .quiz .fb.ok { color:#1d6b2f; }
+  .quiz .fb.no { color:#c62828; }
+  .btn { display:inline-block; background:var(--ocean); color:white; border:none; padding:10px 18px; border-radius:24px; font-size:0.95rem; cursor:pointer; margin-top:8px; }
+  .btn-coral { background:var(--coral); }
+  .btn-next { display:inline-block; background:var(--ocean); color:white; border:none; padding:10px 18px; border-radius:24px; font-size:0.95rem; cursor:pointer; margin-top:8px; margin-left:8px; text-decoration:none; }
+  .btn-next:active { transform:scale(0.96); }
+  .btn-home { display:inline-block; background:var(--coral); color:white; border:none; padding:10px 18px; border-radius:24px; font-size:0.95rem; cursor:pointer; margin-top:8px; text-decoration:none; }
+  footer { text-align:center; color:#8a9aa5; font-size:0.85rem; padding:20px; }
+  .progress { position:fixed; top:0; left:0; height:4px; background:var(--coral); width:0%; z-index:99; transition:width 0.2s; }
+  table { width:100%; border-collapse:collapse; font-size:0.95rem; }
+  th { background:var(--ocean); color:white; padding:8px; }
+  td { padding:8px; text-align:center; border-bottom:1px solid #eee; }
+  .sig { text-align:left; }
+  .sig .g { font-size:1.5rem; display:block; line-height:1.2; }
+  .sig .n { font-weight:700; color:var(--ocean-dark); }
+
+  .sdi-plate { display:inline-block; background:#fff; padding:9px 18px; border-radius:12px; margin-bottom:14px; }
+  .sdi-plate img { height:36px; display:block; }
+  .sdi-note { max-width:640px; margin:0 auto; font-size:0.78rem; color:#5b6b7a; line-height:1.6; }
+  .sdi-family { display:inline-block; background:#0B1220; padding:10px 16px; border-radius:12px; margin-bottom:12px; }
+  .sdi-family img { height:42px; display:block; }
+  body { background-image:url(assets/watermark.png); background-repeat:repeat; background-position:center top; }
+  .container { overflow-wrap:anywhere; }
+  /* 手勢表：三欄要在手機上自動換行（不要橫向捲動、不要被切掉） */
+  table { display:table; width:100%; table-layout:fixed; }
+  th, td { white-space:normal; overflow-wrap:anywhere; vertical-align:top; }
+  th:nth-child(1), td:nth-child(1) { width:26%; }
+  th:nth-child(2), td:nth-child(2) { width:37%; }
+  th:nth-child(3), td:nth-child(3) { width:37%; }
+  td { font-size:0.9rem; }
+  .sig .g { font-size:1.35rem; }
+  /* 圖片區 */
+  .fig { text-align:center; margin:16px 0 4px; }
+  .fig img { width:100%; max-width:560px; border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,0.10); display:block; margin:0 auto; }
+  .fig .cap { font-size:0.82rem; color:#5a6a75; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="progress" id="progressBar"></div>
+<header>
+  <div class="sdi-plate"><img src="assets/sdi_logo.png" alt="SDI Scuba Diving International"></div>
+<span class="badge">OW 學科 · 第 12 章</span>
+  <h1>潛水手勢複習</h1>
+  <p>水下不能講話，溝通全靠這些</p>
+</header>
+<div class="container">
+
+  <div class="card">
+    <h2><span class="icon">🤿</span>為什麼手勢這麼重要</h2>
+    <p>咬著調節器，你<strong>一句話都說不出來</strong>。水下所有的「你還好嗎？」「我們上去吧」「我沒氣了」，都靠手勢——<strong>手勢是你在水下的嘴巴</strong>。</p>
+    <div class="analogy">🚗 就像開車打方向燈：不是「有空再說」，是<strong>動作之前就要比</strong>。比錯、比慢、看不懂，都會出事。</div>
+    <div class="warn">⚠️ <strong>手勢沒人回＝不能繼續</strong>。你比了 OK，對方沒回，就把距離拉近、再比一次——不要自己往下潛。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">📷</span>完整手勢圖卡（11 張）</h2>
+    <p>看圖最快——下面這 11 張卡通通是標準手勢，每一格下方都有中文名稱。</p>
+
+    <h3 style="margin:14px 0 6px;color:var(--ocean-dark);font-size:1.05rem;">① 數字手勢（回報剩餘氣壓用）</h3>
+    <div class="fig"><img src="assets/signals/slide_61.jpg" alt="數字手勢 1-5"><div class="cap">數字 1～5</div></div>
+    <div class="fig"><img src="assets/signals/slide_62.jpg" alt="數字手勢 6-10"><div class="cap">數字 6～10（5＋n：一手張開五指、另一手比剩下的數字）</div></div>
+
+    <h3 style="margin:18px 0 6px;color:var(--ocean-dark);font-size:1.05rem;">② 基本手勢</h3>
+    <div class="fig"><img src="assets/signals/slide_63.jpg" alt="OK／有問題／停止"><div class="cap">OK 沒問題 ｜ NO 有問題 ｜ 停止・暫停</div></div>
+    <div class="fig"><img src="assets/signals/slide_64.jpg" alt="上升／下潛／呼吸"><div class="cap">上升・往上 ｜ 下潛・往下 ｜ 呼吸</div></div>
+    <div class="fig"><img src="assets/signals/slide_65.jpg" alt="危險／耳壓／過來"><div class="cap">危險 ｜ 耳壓有問題 ｜ 過來</div></div>
+    <div class="fig"><img src="assets/signals/slide_66.jpg" alt="返回／方向／安全停留"><div class="cap">返回・調頭 ｜ 往左？往右？ ｜ 3 分鐘安全停留</div></div>
+
+    <h3 style="margin:18px 0 6px;color:var(--ocean-dark);font-size:1.05rem;">③ 氣量與緊急</h3>
+    <div class="fig"><img src="assets/signals/slide_67.jpg" alt="空氣所剩不多／空氣用完／共用空氣"><div class="cap">空氣所剩不多 ｜ 空氣用完 ｜ 共用空氣</div></div>
+    <div class="fig"><img src="assets/signals/slide_71.jpg" alt="水面OK／單手OK／求救SOS"><div class="cap">水面 OK（雙臂）｜ 水面 OK（單手）｜ 求救 SOS（擺動）</div></div>
+
+    <h3 style="margin:18px 0 6px;color:var(--ocean-dark);font-size:1.05rem;">④ 溝通與隊形</h3>
+    <div class="fig"><img src="assets/signals/slide_68.jpg" alt="看／我／冷"><div class="cap">看・注意 ｜ 我 ｜ 冷</div></div>
+    <div class="fig"><img src="assets/signals/slide_69.jpg" alt="殘壓剩多少／船／停留"><div class="cap">殘壓剩多少？ ｜ 船 ｜ 停留</div></div>
+    <div class="fig"><img src="assets/signals/slide_70.jpg" alt="你帶路我跟隨／和潛伴在一起／手握著手"><div class="cap">你帶路我跟隨 ｜ 和潛伴在一起 ｜ 手握著手</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">✋</span>核心手勢（每個都要練到反射）</h2>
+    <table>
+      <tr><th>手勢</th><th>怎麼比</th><th>什麼意思</th></tr>
+      <tr>
+        <td class="sig"><span class="g">👌</span><span class="n">OK</span></td>
+        <td>拇指與食指圈成一個「O」，另外三指張開</td>
+        <td>「我好嗎？」也是回答<br>「我 OK」——<strong>問答同一手勢</strong></td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🙋</span><span class="n">水面 OK</span></td>
+        <td>手摸頭頂成大圓圈（或雙手在頭上圈一個大 O）</td>
+        <td>出水後向船／岸上報平安<br>（遠距離比手指圈看不到）</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🖐️</span><span class="n">有問題</span></td>
+        <td>手掌朝下、左右搖晃（像「馬馬虎虎」）</td>
+        <td>「有事，注意我」→ 接著<strong>指哪裡有問題</strong>（耳朵、面鏡、肚子）</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">👍</span><span class="n">上升</span></td>
+        <td>握拳、拇指朝上</td>
+        <td><strong>我們上去</strong>（結束這支）——<strong>不是「讚」</strong></td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">👎</span><span class="n">下潛</span></td>
+        <td>握拳、拇指朝下</td>
+        <td>開始下潛／繼續往下</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">✋</span><span class="n">停止</span></td>
+        <td>手掌朝對方、手指併攏（像警察）</td>
+        <td>「停在這裡，先不要動」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🐢</span><span class="n">慢下來</span></td>
+        <td>手掌朝下、慢慢往下壓幾次</td>
+        <td>「慢一點、別急、呼吸」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🤚</span><span class="n">保持深度</span></td>
+        <td>手掌朝下，在你想要的那個深度左右平移</td>
+        <td>「就停在這個深度」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">👀</span><span class="n">看這個</span></td>
+        <td>兩指先指自己的眼睛，再指目標</td>
+        <td>「看那邊！」（海龜、沉船、危險）</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">👥</span><span class="n">靠在一起</span></td>
+        <td>兩根食指併排</td>
+        <td>「我們兩個靠近一點」（能見度差時）</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">3️⃣</span><span class="n">安全停留</span></td>
+        <td>平手放在三根手指上方</td>
+        <td>「5 公尺停 3 分鐘」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">👂</span><span class="n">耳朵不舒服</span></td>
+        <td>指耳朵 ＋ 比「有問題」</td>
+        <td>「我平衡不了」→ 停止下潛、上升一點</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🦵</span><span class="n">抽筋</span></td>
+        <td>拳頭開合 ＋ 指小腿</td>
+        <td>「我抽筋了」→ 潛伴抓住蛙鞋讓你伸展</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🥶</span><span class="n">很冷</span></td>
+        <td>雙手抱胸、做出發抖的樣子</td>
+        <td>「我冷」→ 準備結束</td>
+      </tr>
+    </table>
+    <div class="tip">💡 上面這些是<strong>各系統通用的標準手勢</strong>。下水前跟你的潛伴再對一次就好。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">🆘</span>氣量與緊急手勢（最該練熟）</h2>
+    <div class="emoji-box">✊ 胸口 ＝ 氣快沒了　｜　✋ 切喉嚨 ＝ 我沒氣了</div>
+    <table>
+      <tr><th>手勢</th><th>怎麼比</th><th>什麼意思</th></tr>
+      <tr>
+        <td class="sig"><span class="g">✊</span><span class="n">氣快沒了</span></td>
+        <td>握拳貼胸口（輕敲胸口）</td>
+        <td>「我剩不多」——不是緊急，但要<strong>開始往上</strong></td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🔢</span><span class="n">剩多少氣</span></td>
+        <td>指一下殘壓錶，再比手指報數字</td>
+        <td>5 指＝50 bar、3 指＝30 bar、握拳＝100<br>（下水前先講好用 bar）</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">✋</span><span class="n">我沒氣了</span></td>
+        <td>手掌在喉嚨前橫切</td>
+        <td><strong>最緊急</strong>：「我沒氣，快給我備用氣源」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🫁</span><span class="n">給我備用氣源</span></td>
+        <td>手指指向自己的嘴巴（吸氣動作）</td>
+        <td>「把你的備用二級頭給我」</td>
+      </tr>
+      <tr>
+        <td class="sig"><span class="g">🙅</span><span class="n">水面求救</span></td>
+        <td>單手高舉、大幅左右揮動</td>
+        <td>真的需要幫忙（<strong>不是打招呼</strong>）</td>
+      </tr>
+    </table>
+    <div class="warn">⚠️ 看到「切喉嚨」→ <strong>立刻把備用二級頭遞過去</strong>，不要問、不要等。收到「氣快沒了」→ 跟潛伴一起往上升、並縮短回程。</div>
+    <div class="pro">
+      <span class="pro-tag">📖 教練提醒</span><br>
+      <strong>下水前 60 秒手勢確認</strong>（每個團體、每次都要做）：<br>
+      ① OK 用哪一種？（圈圈／拇指）<br>
+      ② 氣量單位是 bar 還是 psi？<br>
+      ③ 我們幾 bar 回頭？（例如 100 bar 折返）<br>
+      ④ 看不到潛伴怎麼辦？（找 1 分鐘 → 上升出水）
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">😵</span>最容易搞錯的 3 件事</h2>
+    <ol style="margin-left:20px;">
+      <li><strong>👍 不是「讚」</strong>——水下拇指朝上＝<strong>上升、結束這支</strong>。看到海龜很想比讚？比 <strong>OK</strong> 就好。</li>
+      <li><strong>OK 有兩種</strong>——水下是「圈圈」，水面遠距是「摸頭頂」。</li>
+      <li><strong>「有問題」不是沒事</strong>——看到潛伴手掌左右搖，就靠過去、等他指哪裡不對。</li>
+    </ol>
+    <div class="analogy">🎮 就像遊戲的「方向鍵」跟「確認鍵」不能按錯——水下按錯鍵，隊友會直接往上衝 😅</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">✅</span>小測驗（5 題）</h2>
+    <div class="quiz">
+      <p>1️⃣ 水下比「拇指朝上」是什麼意思？</p>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h1"> 讚啦，很棒</label>
+      <label data-correct="1" onclick="checkQ(this)"><input type="radio" name="h1"> 我們上升／結束這支</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h1"> 我很好</label>
+      <div class="fb" id="fbh1"></div>
+      <button class="btn" onclick="showAns('h1a')">看答案</button>
+      <div class="answer" id="h1a">✅ 拇指朝上＝上升（水下「讚」要改用 OK 手勢）</div>
+    </div>
+    <div class="quiz">
+      <p>2️⃣ 潛伴把手掌在喉嚨前橫切，你要？</p>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h2"> 先問他怎麼了</label>
+      <label data-correct="1" onclick="checkQ(this)"><input type="radio" name="h2"> 立刻把備用二級頭遞過去</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h2"> 自己先上升</label>
+      <div class="fb" id="fbh2"></div>
+      <button class="btn" onclick="showAns('h2a')">看答案</button>
+      <div class="answer" id="h2a">✅ 這是最緊急的手勢：馬上遞上備用氣源、一起上升</div>
+    </div>
+    <div class="quiz">
+      <p>3️⃣ 手掌朝下、左右搖晃是什麼？</p>
+      <label data-correct="1" onclick="checkQ(this)"><input type="radio" name="h3"> 有問題，注意我</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h3"> 再見</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h3"> 一起下潛</label>
+      <div class="fb" id="fbh3"></div>
+      <button class="btn" onclick="showAns('h3a')">看答案</button>
+      <div class="answer" id="h3a">✅ 有問題（接著他會指出是耳朵、面鏡還是哪裡）</div>
+    </div>
+    <div class="quiz">
+      <p>4️⃣ 出水後要跟船上報平安，比什麼？</p>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h4"> 拇指朝上</label>
+      <label data-correct="1" onclick="checkQ(this)"><input type="radio" name="h4"> 手摸頭頂成大圓圈（水面 OK）</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h4"> 手掌左右搖</label>
+      <div class="fb" id="fbh4"></div>
+      <button class="btn" onclick="showAns('h4a')">看答案</button>
+      <div class="answer" id="h4a">✅ 水面 OK：手摸頭頂（遠距離才看得到）</div>
+    </div>
+    <div class="quiz">
+      <p>5️⃣ 潛伴比 OK，你沒回——他應該？</p>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h5"> 繼續往下潛</label>
+      <label data-correct="1" onclick="checkQ(this)"><input type="radio" name="h5"> 拉近距離、再比一次，確認你沒問題</label>
+      <label data-correct="0" onclick="checkQ(this)"><input type="radio" name="h5"> 馬上出水求救</label>
+      <div class="fb" id="fbh5"></div>
+      <button class="btn" onclick="showAns('h5a')">看答案</button>
+      <div class="answer" id="h5a">✅ 手勢一定要有回應；沒回應＝狀況不明，要靠近確認</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="icon">📌</span>這章記住 3 件事</h2>
+    <ol style="margin-left:20px;">
+      <li><strong>👍 是上升，不是讚</strong>；要說「好」用 <strong>OK</strong></li>
+      <li><strong>✋ 切喉嚨＝我沒氣了</strong> → 立刻遞備用氣源</li>
+      <li><strong>手勢一定要有回應</strong>；沒回應就靠近再確認</li>
+    </ol>
+    <button class="btn btn-coral" onclick="alert('🎉 恭喜完成本章！下水前跟教練再對一次手勢～')" style="margin-top:16px;">完成本章 ✅</button>
+    <a class="btn-next" href="index.html">回到課程總覽（先通過測驗）</a>
+  </div>
+  <div style="text-align:center; margin:8px 0 0;">
+    <a class="btn-home" href="index.html">🏠 回到目錄首頁</a>
+  </div>
+  <footer>Team Oliver 潛水教學 · 小琉球<br>依據 SDI Open Water Diver 標準（2026）編寫 · 有問題問你的教練！<br><span class="sdi-family"><img src="assets/sdi_family.png" alt="SDI TDI ERDI PFI"></span><br><br><span class="sdi-note">本教材由 SDI 教練 趙立維（Oliver）自行編寫整理，供 SDI 課程學員輔助學習使用；非 SDI 官方出版品。</span></footer>
+</div>
+<script>
+  window.addEventListener('scroll', function() {
+    var h = document.documentElement;
+    var pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+  function showAns(id) { document.getElementById(id).classList.add('show'); }
+
+  function checkQ(el) {
+    var quiz = el.closest('.quiz');
+    var fb = quiz.querySelector('.fb');
+    var labels = quiz.querySelectorAll('label');
+    labels.forEach(function(l) { l.classList.remove('correct', 'wrong'); });
+    if (el.dataset.correct === '1') {
+      el.classList.add('correct');
+      fb.textContent = '✅ 正確！';
+      fb.className = 'fb ok';
+    } else {
+      el.classList.add('wrong');
+      fb.textContent = '❌ 答錯了，再看看上面內容再試';
+      fb.className = 'fb no';
+    }
+  }
+
+</script>
+</body>
+</html>
