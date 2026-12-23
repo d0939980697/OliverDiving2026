@@ -20,7 +20,7 @@ p.sub{margin:0 0 12px;font-size:13px;color:#5b6b7a;line-height:1.6}
 .t{background:#e8eef3;color:#0b3d5c;border-radius:8px;padding:5px 9px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .t.off{background:#f2f4f6;color:#a6b1bb;text-decoration:line-through}
 .t.add{background:#fdecec;color:#c0392b}
-body.winter .t.off{display:none}
+body.winter .t.off,body.winter .t.add{display:none}
 body.winter .legend{display:none}
 .legend{margin:0 0 12px;font-size:12px;color:#5b6b7a;background:#fff;border-radius:12px;padding:10px 12px;line-height:1.7;box-shadow:0 1px 3px rgba(16,35,50,.06)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
@@ -48,7 +48,7 @@ footer{margin-top:14px;font-size:12px;color:#8494a2;line-height:1.7}
 <button id="bWin" type="button">冬季班表</button>
 </div>
 <div class="legend">
-<i class="o"></i>灰色刪除線＝<b>冬季減班</b>（冬天停開）<br>
+<i class="o"></i>灰色刪除線＝<b>冬季減班</b>（冬天停開）｜<span class="t add" style="padding:2px 6px;font-size:12px">紅字</span>＝<b>機動加班船</b>（人多才開，沒人就不開）<br>
 切到「冬季班表」會把冬天停開的班次收起來。
 </div>
 
@@ -56,11 +56,11 @@ footer{margin-top:14px;font-size:12px;color:#8494a2;line-height:1.7}
 <h2>藍白</h2>
 <div class="dir">東港 → 琉球</div>
 <div class="times">
-<span class="t">07:20</span><span class="t">08:50</span><span class="t off">09:45</span><span class="t">10:10</span><span class="t">11:50</span><span class="t">13:30</span><span class="t">15:20</span><span class="t">16:50</span>
+<span class="t">07:20</span><span class="t">08:50</span><span class="t add">09:45</span><span class="t">10:10</span><span class="t">11:50</span><span class="t">13:30</span><span class="t">15:20</span><span class="t">16:50</span>
 </div>
 <div class="dir">琉球 → 東港</div>
 <div class="times">
-<span class="t">08:10</span><span class="t">09:30</span><span class="t">11:10</span><span class="t">13:00</span><span class="t">14:20</span><span class="t off">15:30</span><span class="t">16:00</span><span class="t">17:20</span>
+<span class="t">08:10</span><span class="t">09:30</span><span class="t">11:10</span><span class="t">13:00</span><span class="t">14:20</span><span class="t add">15:30</span><span class="t">16:00</span><span class="t">17:20</span>
 </div>
 <div class="ph">電話 <a href="tel:088334168">833-4168</a>／<a href="tel:088614858">861-4858</a></div>
 </div>
@@ -86,11 +86,11 @@ footer{margin-top:14px;font-size:12px;color:#8494a2;line-height:1.7}
 <h2>泰富</h2>
 <div class="dir">東港 → 琉球</div>
 <div class="times">
-<span class="t">07:20</span><span class="t">09:00</span><span class="t off">09:35</span><span class="t">10:30</span><span class="t">12:00</span><span class="t">13:30</span><span class="t">15:30</span><span class="t">16:50</span>
+<span class="t">07:20</span><span class="t">09:00</span><span class="t add">09:35</span><span class="t">10:30</span><span class="t">12:00</span><span class="t">13:30</span><span class="t">15:30</span><span class="t">16:50</span>
 </div>
 <div class="dir">琉球 → 東港</div>
 <div class="times">
-<span class="t">08:00</span><span class="t">09:50</span><span class="t">11:20</span><span class="t">12:50</span><span class="t">14:30</span><span class="t off">15:30</span><span class="t">16:10</span><span class="t">17:20</span>
+<span class="t">08:00</span><span class="t">09:50</span><span class="t">11:20</span><span class="t">12:50</span><span class="t">14:30</span><span class="t add">15:30</span><span class="t">16:10</span><span class="t">17:20</span>
 </div>
 <div class="ph">電話 <a href="tel:088339659">833-9659</a>／<a href="tel:088613995">861-3995</a></div>
 </div>
@@ -125,7 +125,7 @@ footer{margin-top:14px;font-size:12px;color:#8494a2;line-height:1.7}
 
 <div class="note">
 <b>提醒</b><br>
-・灰色刪除線的班次＝冬季減班（冬天停開）<br>
+・灰色刪除線＝冬季減班（冬天停開）；紅字＝機動加班船（人多才開）<br>
 ・出發前建議先電話確認當日班次，天候不佳可能停航
 </div>
 <footer>實際班次與開船時間以各船公司公告為準。線上訂票請搜尋「小琉球交通船線上訂票系統」。</footer>
